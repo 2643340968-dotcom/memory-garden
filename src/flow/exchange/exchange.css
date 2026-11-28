@@ -8,7 +8,7 @@
 #exchange-map-actions {display:flex; justify-content:center; margin:7px auto 0; pointer-events:none;}
 #exchange-map-actions[hidden] {display:none;}
 .ex-portal {
-  display:inline-flex; align-items:center; justify-content:center; gap:9px; max-width:100%;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; max-width:100%;
   pointer-events:auto; cursor:pointer; border:1px solid #56765b; border-radius:30px;
   background:#355442; color:#fffcef; box-shadow:inset 0 1px #ffffff2e,0 3px 11px #42574123;
   font:600 15px/1.4 var(--display); text-align:start;
@@ -16,15 +16,6 @@
 .ex-portal:hover {background:#274836;}
 .ex-portal:focus-visible {outline:3px solid #81627c; outline-offset:3px;}
 #exchange-national {min-height:39px; padding:3px 16px 3px 12px; font-size:14px;}
-.exchange-mark {display:block; flex:none; pointer-events:none;}
-.exchange-mark .exchange-return {color:#c7dbba;}
-@media (prefers-reduced-motion:no-preference) {
-  .exchange-mark use {transition:transform .24s ease-out;}
-  #exchange-national:is(:hover,:focus-visible) .exchange-mark use {transform:translateX(1.5px);}
-}
-@media (forced-colors:active) {
-  .exchange-mark .exchange-return {color:inherit;}
-}
 .exchange-specimens {display:inline-flex; align-items:center;}
 #exchange-invitation .invitation-heading {align-items:center; margin-bottom:10px;}
 #exchange-invitation .exchange-specimens img {width:49px;height:49px;}
@@ -124,6 +115,7 @@
   #edition:not([data-tools="cover"]) #exchange-my {display:none;}
 }
 @media(max-width:560px) {
+  .ex-portal {gap:5px;}
   #exchange-panel {width:calc(100vw - 16px); max-height:calc(100dvh - 26px); border-radius:16px;}
   #edition[data-tools="cover"] .masthead {gap:5px;}
   .ex-pair {grid-template-columns:minmax(0,1fr);}

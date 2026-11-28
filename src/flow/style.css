@@ -153,7 +153,20 @@ a {
   letter-spacing: .08em;
 }
 
-.home-symbol {width:17px; height:17px; flex:none; fill:none; stroke:#424d42; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;}
+.toolbar-icon, .map-tools svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.toolbar-icon {
+  display: block;
+  flex: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home-symbol {stroke:#424d42;}
 
 #trail {
   display: flex;
@@ -705,14 +718,6 @@ a {
 
 .map-tools button:not(:disabled):hover {
   background: #eaeaf3;
-}
-
-.map-tools svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
 }
 
 .pin {
@@ -1459,7 +1464,7 @@ figcaption button,#memory-reader-back {
   .masthead:has(#trail a:nth-child(2)) .guide {grid-column:4;grid-row:1;}
   .masthead:has(#trail a:nth-child(2)) > .language {grid-column:5;grid-row:1;}
 
-  .home-symbol {width:15px; height:15px;}
+  .toolbar-icon {width:15px; height:15px;}
   .home {width:auto;}
 
   .home,:lang(zh-CN) .home {
