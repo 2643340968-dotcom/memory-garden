@@ -15,10 +15,17 @@
 }
 .ex-portal:hover {background:#274836;}
 .ex-portal:focus-visible {outline:3px solid #81627c; outline-offset:3px;}
-#exchange-national {min-height:39px; padding:3px 17px 3px 9px; font-size:14px;}
+#exchange-national {min-height:39px; padding:3px 16px 3px 12px; font-size:14px;}
+.exchange-mark {display:block; flex:none; pointer-events:none;}
+.exchange-mark .exchange-return {color:#c7dbba;}
+@media (prefers-reduced-motion:no-preference) {
+  .exchange-mark use {transition:transform .24s ease-out;}
+  #exchange-national:is(:hover,:focus-visible) .exchange-mark use {transform:translateX(1.5px);}
+}
+@media (forced-colors:active) {
+  .exchange-mark .exchange-return {color:inherit;}
+}
 .exchange-specimens {display:inline-flex; align-items:center;}
-.exchange-specimens img {width:28px;height:28px;}
-.exchange-specimens img+img {margin-left:-8px;transform:translateY(2px);}
 #exchange-invitation .invitation-heading {align-items:center; margin-bottom:10px;}
 #exchange-invitation .exchange-specimens img {width:49px;height:49px;}
 #exchange-invitation .exchange-specimens img+img {width:42px;height:42px; margin-left:-11px; transform:translateY(4px);}
