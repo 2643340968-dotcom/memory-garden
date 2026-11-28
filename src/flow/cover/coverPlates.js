@@ -1,4 +1,4 @@
-import {allForms, forms} from "./flowerForms.js";
+import {allForms, forms} from "../flowers/flowerForms.js";
 import {makePlates} from "./coverPigments.js";
 
 function workerPlates(keys) {

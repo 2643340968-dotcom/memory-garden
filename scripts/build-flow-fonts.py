@@ -13,8 +13,8 @@ OUT = ROOT / "src/flow/fonts"
 
 def catalogue_names():
     query = """
-import {CITIES, PLACES} from './src/flow/places.js';
-import {cityFlowers} from './src/flow/cityFlowers.js';
+import {CITIES, PLACES} from './src/flow/atlas/places.js';
+import {cityFlowers} from './src/flow/flowers/cityFlowers.js';
 const places = [...Object.values(CITIES), ...Object.values(PLACES), ...Object.values(cityFlowers)];
 console.log(places.map(place => place.name[0]).join(''));
 """
@@ -47,8 +47,8 @@ def main():
     files = args.parse_args()
     names = catalogue_names()
     ui = "".join((ROOT / file).read_text(encoding="utf-8") for file in [
-        "flow.html", "src/flow/main.js", "src/flow/atlas.js", "src/flow/flowerBook.js",
-        "src/flow/garden.js", "src/i18n/LanguageController.js"
+        "flow.html", "src/flow/main.js", "src/flow/atlas/atlas.js", "src/flow/flowers/flowerBook.js",
+        "src/flow/garden/garden.js", "src/i18n/LanguageController.js"
     ])
     punctuation = "".join(chr(i) for i in range(32, 127)) + "，。、“”《》＋－：；·！？（）年月日"
     OUT.mkdir(parents=True, exist_ok=True)

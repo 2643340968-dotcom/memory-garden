@@ -1,12 +1,12 @@
 import {CITIES, PLACES} from "./places.js";
-import {clamp, hash, mercator, project, smooth, TAU} from "./geometry.js";
-import {forms} from "./flowerForms.js";
-import {pixelRatio, releaseCanvas} from "./renderBudget.js";
-import {loadFlowerPlate} from "./coverPlates.js";
-import {drawInnerFronts, drawOuterFronts, focusedBody, frontsAt, stamp} from "./coverFlowers.js";
-import {petalBreath, rhythmFor} from "./petalLight.js";
-import {PetalCurrent} from "./petalCurrent.js";
-import {WetPaper} from "./wetPaper.js";
+import {clamp, hash, mercator, project, smooth, TAU} from "../shared/geometry.js";
+import {forms} from "../flowers/flowerForms.js";
+import {pixelRatio, releaseCanvas} from "../shared/renderBudget.js";
+import {loadFlowerPlate} from "../cover/coverPlates.js";
+import {drawInnerFronts, drawOuterFronts, focusedBody, frontsAt, stamp} from "../cover/coverFlowers.js";
+import {petalBreath, rhythmFor} from "../flowers/petalLight.js";
+import {PetalCurrent} from "../flowers/petalCurrent.js";
+import {WetPaper} from "../flowers/wetPaper.js";
 
 const width = 320, height = 246;
 const ease = n => smooth(clamp(n, 0, 1));

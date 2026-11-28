@@ -1,5 +1,5 @@
-import {clamp, smooth, TAU} from "./geometry.js";
-import {drawCorolla} from "./drawCorolla.js";
+import {clamp, smooth, TAU} from "../shared/geometry.js";
+import {drawCorolla} from "../flowers/drawCorolla.js";
 
 const ease = value => smooth(clamp(value, 0, 1));
 const specimenSize = 352;

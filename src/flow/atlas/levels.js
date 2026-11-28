@@ -1,5 +1,5 @@
 import {CITIES, PLACES, atlasHash} from "./places.js";
-import {readAtlasRoute} from "../atlas/places.js";
+import {readAtlasRoute} from "../../atlas/places.js";
 
 export function flowHash(route) {
   return route.level === "arrival" ? "#arrival/"+route.city+"/"+route.place : atlasHash(route);

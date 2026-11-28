@@ -9,7 +9,7 @@ from pathlib import Path
 spec = importlib.util.spec_from_file_location("atlas_vectors", Path(__file__).with_name("build-atlas-vectors.py"))
 atlas = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(atlas)
-FLOW = atlas.ROOT / "src/flow"
+FLOW = atlas.ROOT / "src/flow/atlas"
 
 
 def coverage(places):

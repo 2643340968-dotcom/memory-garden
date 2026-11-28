@@ -1,4 +1,4 @@
-import {clamp} from "./geometry.js";
+import {clamp} from "../shared/geometry.js";
 
 function distanceToStroke(x, y, from, to) {
   const dx = to.x-from.x, dy = to.y-from.y;

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {CITIES} from "../src/flow/places.js";
+import {CITIES} from "../src/flow/atlas/places.js";
 import {applyChange, canApply, canReadRecord, findApp, homeCity, newBook, notesAt} from "../src/flow/exchange/model.js";
 import {upgradeBook} from "../src/flow/exchange/migration.js";
 

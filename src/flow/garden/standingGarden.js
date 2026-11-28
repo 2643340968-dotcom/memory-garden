@@ -1,5 +1,5 @@
-import {clamp, hash} from "./geometry.js";
-import {paperGrain, foliageSwatch} from "./petalPaper.js";
+import {clamp, hash} from "../shared/geometry.js";
+import {paperGrain, foliageSwatch} from "../flowers/petalPaper.js";
 
 const ns = "http://www.w3.org/2000/svg";
 function svg(tag, props={}) {

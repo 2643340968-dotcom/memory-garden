@@ -1,19 +1,19 @@
-import {PLACES} from "./places.js";
-import {getLanguage, getLocalizedMemoryText, placeText, t} from "../i18n/LanguageController.js";
-import {createMemoryPool} from "../data/memoryPool.js";
-import {VisitorMemoryCard} from "../memory/VisitorMemoryCard.js";
-import {clamp, hash} from "./geometry.js";
-import {forms} from "./flowerForms.js";
+import {PLACES} from "../atlas/places.js";
+import {getLanguage, getLocalizedMemoryText, placeText, t} from "../../i18n/LanguageController.js";
+import {createMemoryPool} from "../../data/memoryPool.js";
+import {VisitorMemoryCard} from "../../memory/VisitorMemoryCard.js";
+import {clamp, hash} from "../shared/geometry.js";
+import {forms} from "../flowers/flowerForms.js";
 import {drawUnderstory, gardenDefs, gardenPositions, gardenStands, plantArtwork, plantStand} from "./standingGarden.js";
 
 import {GardenBreeze} from "./gardenBreeze.js";
-import {FlowerInvitation} from "./flowerInvitation.js";
-import {pixelRatio, releaseCanvas} from "./renderBudget.js";
+import {FlowerInvitation} from "../shared/flowerInvitation.js";
+import {pixelRatio, releaseCanvas} from "../shared/renderBudget.js";
 import {GardenSelection} from "./gardenSelection.js";
-import {setPetalRhythm} from "./petalLight.js";
-import {notesAt} from "./exchange/model.js";
-import {GardenJournal} from "./exchange/journal.js";
-import {person} from "./exchange/ui.js";
+import {setPetalRhythm} from "../flowers/petalLight.js";
+import {notesAt} from "../exchange/model.js";
+import {GardenJournal} from "../exchange/journal.js";
+import {person} from "../exchange/ui.js";
 
 const el = id => document.getElementById(id);
 const say = (cn, en) => getLanguage() === "zh-CN" ? cn : en;

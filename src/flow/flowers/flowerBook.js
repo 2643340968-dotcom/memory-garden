@@ -1,7 +1,7 @@
-import {nationalMarks} from "./overview.js";
+import {nationalMarks} from "../atlas/overview.js";
 import {cityFlowers} from "./cityFlowers.js";
 import {plateURL, profileURL} from "./flowerForms.js";
-import {placeText} from "../i18n/LanguageController.js";
+import {placeText} from "../../i18n/LanguageController.js";
 
 export class FlowerBook {
   constructor(dialog, onVisibility) {

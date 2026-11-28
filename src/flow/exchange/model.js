@@ -1,4 +1,4 @@
-import {CITIES, PLACES} from "../places.js";
+import {CITIES, PLACES} from "../atlas/places.js";
 
 const residents = {nanjing:"an", qingdao:"zhou", chengdu:"lin"};
 const names = {an:["小安","An"], lin:["林禾","Lin He"], zhou:["周宁","Zhou Ning"]};
@@ -23,9 +23,19 @@ export function canApply(offer, who, home) {
   return Boolean(offer?.open && Object.hasOwn(profiles,who) && Object.hasOwn(CITIES,home) && offer.owner !== who &&
     offer.home !== home && (!offer.away || offer.away === home));
 }
-export function makeVisits(sender,recipient,from,to) {
-  const leg = (from,to) => ({from,to,date:"",proposedDate:"",visited:false,review:null});
-  return {[sender]:leg(from,to), [recipient]:leg(to,from)};
+export function makeVisits(sender, recipient, from, to) {
+  const leg = (from, to) => ({
+    from, to,
+    date: "",
+    proposedDate: "",
+    visited: false,
+    review: null
+  });
+
+  return {
+    [sender]: leg(from, to),
+    [recipient]: leg(to, from)
+  };
 }
 function updateProgress(app) {
   const visits = Object.values(app.visits);

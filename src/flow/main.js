@@ -1,16 +1,16 @@
 import "./style.css";
-import "./exchange.css";
-import {CITIES, PLACES} from "./places.js";
+import "./exchange/exchange.css";
+import {CITIES, PLACES} from "./atlas/places.js";
 import {getLanguage, placeText, setLanguage, LANGUAGE_STORAGE_KEY} from "../i18n/LanguageController.js";
-import {FlowAtlas} from "./atlas.js";
-import {paper} from "./FlowBasemap.js";
-import {FlowGarden} from "./garden.js";
-import {AtlasLanding} from "./landing.js";
-import {nationalMarks} from "./overview.js";
-import {flowHash, readFlowRoute, nextMapLevel} from "./levels.js";
-import {FlowerBook} from "./flowerBook.js";
-import {FlowerInvitation} from "./flowerInvitation.js";
-import {plateURL, prepareGardenPrints, profileURL} from "./flowerForms.js";
+import {FlowAtlas} from "./atlas/atlas.js";
+import {paper} from "./atlas/FlowBasemap.js";
+import {FlowGarden} from "./garden/garden.js";
+import {AtlasLanding} from "./cover/landing.js";
+import {nationalMarks} from "./atlas/overview.js";
+import {flowHash, readFlowRoute, nextMapLevel} from "./atlas/levels.js";
+import {FlowerBook} from "./flowers/flowerBook.js";
+import {FlowerInvitation} from "./shared/flowerInvitation.js";
+import {plateURL, prepareGardenPrints, profileURL} from "./flowers/flowerForms.js";
 import {ExchangeStore} from "./exchange/store.js";
 import {ExchangePanel} from "./exchange/panel.js";
 
@@ -511,7 +511,7 @@ async function show(next, {chapter = true, restore = false, focus = true, openin
   el("write").disabled = true;
   if (atTitle) {
     presentTitle(origin);
-    void Promise.all([PLACES[route.place].loadCollection(), import("./gardenEvents.js"), prepareGardenPrints(route.city)]).catch(() => {});
+    void Promise.all([PLACES[route.place].loadCollection(), import("./garden/gardenEvents.js"), prepareGardenPrints(route.city)]).catch(() => {});
     return;
   }
   // A cold deep link can wait on two flower files. Keep the place visible
@@ -524,7 +524,7 @@ async function show(next, {chapter = true, restore = false, focus = true, openin
   }, 200);
   try {
     const [collection, {eventsForPlace}, prints] = await Promise.all([
-      PLACES[next.place].loadCollection(), import("./gardenEvents.js"), prepareGardenPrints(next.city), store.ready
+      PLACES[next.place].loadCollection(), import("./garden/gardenEvents.js"), prepareGardenPrints(next.city), store.ready
     ]);
     if (turn !== version) return;
     clearTimeout(loadingTitle);

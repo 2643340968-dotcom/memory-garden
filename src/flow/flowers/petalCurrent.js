@@ -1,4 +1,4 @@
-import {clamp, smooth} from "./geometry.js";
+import {clamp, smooth} from "../shared/geometry.js";
 
 const ease = n => smooth(clamp(n, 0, 1));
 const lifetime = 2.65;

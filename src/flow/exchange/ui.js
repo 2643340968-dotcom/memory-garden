@@ -1,5 +1,5 @@
 import {getLanguage, placeText} from "../../i18n/LanguageController.js";
-import {CITIES, PLACES} from "../places.js";
+import {CITIES, PLACES} from "../atlas/places.js";
 import {profiles} from "./model.js";
 
 export const say = (zh,en) => getLanguage() === "zh-CN" ? zh : en;

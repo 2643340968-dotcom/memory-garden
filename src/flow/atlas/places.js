@@ -1,8 +1,8 @@
-import {CITIES as originalCities, PLACES as originalPlaces} from "../atlas/places.js";
-import {cityFlowers} from "./cityFlowers.js";
-import {writingPrompts} from "./writingPrompts.js";
+import {CITIES as originalCities, PLACES as originalPlaces} from "../../atlas/places.js";
+import {cityFlowers} from "../flowers/cityFlowers.js";
+import {writingPrompts} from "../garden/writingPrompts.js";
 import catalogue from "./extraPlaces.json" with {type:"json"};
-export {CHINA, atlasHash} from "../atlas/places.js";
+export {CHINA, atlasHash} from "../../atlas/places.js";
 
 // National anchors follow the city labels on the overview chart. Local cameras fit the sites.
 const cities = [
@@ -33,7 +33,7 @@ for (const [id, zh, en, lon, lat] of cities) {
     addedPlaces[site] = {...data, context:name, span:.043, latitudeSpan:.024,
       flower:cityFlowers[id].name,
       sourceUrl:"https://zh.wikipedia.org/w/index.php?oldid="+data.revision,
-      loadCollection:() => import("./siteCollections.js").then(module => module.gardenFor(site))};
+      loadCollection:() => import("../garden/siteCollections.js").then(module => module.gardenFor(site))};
   }
 }
 export const CITIES = Object.freeze({...originalCities,...addedCities});

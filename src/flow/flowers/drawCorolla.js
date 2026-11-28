@@ -1,5 +1,5 @@
 import {pigmentPlate, printPetals} from "./petalPaper.js";
-import {TAU} from "./geometry.js";
+import {TAU} from "../shared/geometry.js";
 
 // Each blade points along +x. Rounded shoulders, paired lobes and pointed
 // bracts give the same small vocabulary very different silhouettes.

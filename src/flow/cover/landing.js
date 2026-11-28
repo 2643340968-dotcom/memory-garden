@@ -1,4 +1,4 @@
-import {clamp, smooth} from "./geometry.js";
+import {clamp, smooth} from "../shared/geometry.js";
 import {CoverFlowers} from "./coverFlowers.js";
 
 // Native scrolling supplies the distance, including touch inertia and reversals.

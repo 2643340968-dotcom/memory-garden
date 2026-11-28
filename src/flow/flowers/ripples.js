@@ -1,9 +1,9 @@
-import {clamp, smooth} from "./geometry.js";
+import {clamp, smooth} from "../shared/geometry.js";
 import {allForms} from "./flowerForms.js";
 import {drawCorolla} from "./drawCorolla.js";
-import {releaseCanvas} from "./renderBudget.js";
-import {loadFlowerPlate} from "./coverPlates.js";
-import {drawInnerFronts, drawOuterFronts, focusedBody, frontsAt, stamp} from "./coverFlowers.js";
+import {releaseCanvas} from "../shared/renderBudget.js";
+import {loadFlowerPlate} from "../cover/coverPlates.js";
+import {drawInnerFronts, drawOuterFronts, focusedBody, frontsAt, stamp} from "../cover/coverFlowers.js";
 import {PetalCurrent} from "./petalCurrent.js";
 
 export const AFTERGLOW = 3600;

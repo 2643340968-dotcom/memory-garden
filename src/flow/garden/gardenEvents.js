@@ -1,5 +1,5 @@
 import extraEvents from "./extraEvents.json" with {type:"json"};
-import extraPlaces from "./extraPlaces.json" with {type:"json"};
+import extraPlaces from "../atlas/extraPlaces.json" with {type:"json"};
 
 // Editorial summaries for the standing garden. Every blossom has its own event and citation.
 // Numeric sources are permanent revisions of the place articles in the atlas catalogue.

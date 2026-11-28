@@ -1,4 +1,4 @@
-import {clamp, smooth, TAU} from "./geometry.js";
+import {clamp, smooth, TAU} from "../shared/geometry.js";
 import {forms} from "./flowerForms.js";
 
 const radialBins = 144;

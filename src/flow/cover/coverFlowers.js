@@ -1,10 +1,10 @@
-import {clamp, smooth} from "./geometry.js";
+import {clamp, smooth} from "../shared/geometry.js";
 import {loadPlates} from "./coverPlates.js";
-import {WetPaper} from "./wetPaper.js";
-import {pixelRatio, releaseCanvas} from "./renderBudget.js";
-import {allForms, plateURL} from "./flowerForms.js";
-import {drawCorolla} from "./drawCorolla.js";
-import {PetalCurrent} from "./petalCurrent.js";
+import {WetPaper} from "../flowers/wetPaper.js";
+import {pixelRatio, releaseCanvas} from "../shared/renderBudget.js";
+import {allForms, plateURL} from "../flowers/flowerForms.js";
+import {drawCorolla} from "../flowers/drawCorolla.js";
+import {PetalCurrent} from "../flowers/petalCurrent.js";
 
 // Two beds leave the title, introduction and petal cue in clear paper.
 const beds = [

@@ -1,4 +1,4 @@
-import {plateURL} from "../flowerForms.js";
+import {plateURL} from "../flowers/flowerForms.js";
 import {canApply, counterpart, findApp, methods, ongoing, profiles, states, visibility} from "./model.js";
 import {area, btn, cityName, cityOptions, field, form, group, h, hint, input, offerMeta, offerTitle,
   options, para, person, relabelForm, row, safeDate, say, select, siteName, submit, tx} from "./ui.js";

@@ -1,8 +1,8 @@
-import {VectorBasemap, indexedTile, paintChart} from "../atlas/VectorBasemap.js";
-import index from "../atlas/maps/vector-index.json" with {type : "json"};
-import {clamp, coversView, framePlacement, mercator} from "./geometry.js";
+import {VectorBasemap, indexedTile, paintChart} from "../../atlas/VectorBasemap.js";
+import index from "../../atlas/maps/vector-index.json" with {type : "json"};
+import {clamp, coversView, framePlacement, mercator} from "../shared/geometry.js";
 
-import {pixelRatio, releaseCanvas} from "./renderBudget.js";
+import {pixelRatio, releaseCanvas} from "../shared/renderBudget.js";
 import streetPacks from "./place-packs.json" with {type:"json"};
 
 const north = mercator(index.bounds[3]);

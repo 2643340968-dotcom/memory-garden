@@ -2,7 +2,7 @@
 
 《记忆之场》的全国地图以五座城市为入口，共收录 85 处地点。南京有 21 处，北京 22 处，敦煌 8 处，成都 18 处，泉州 16 处。每一处都可以进入花园、阅读当地资料、留下记忆。江东门完整演示留言化为一簇紫金草的过程，其余地点显示本次到访的保存回执。花园按需加载，共用 Three.js 渲染器，每处有独立的资料、留言和草稿。
 
-完整的项目交接、技术规则、配置值和下一步计划见 [`AGENTS.md`](./AGENTS.md)。
+完整的项目交接、技术规则、配置值和下一步计划见 [`AGENTS.md`](./AGENTS.md)。按功能查找源码、素材和验证入口可从[工作区目录图](./source-of-truth/README.md)进入。
 
 ## 双城互访原型
 
@@ -88,10 +88,10 @@ pnpm run dev
 
 | 环节 | 代码入口 | 资源与交互 |
 | --- | --- | --- |
-| 首页 | `landing.js`、`coverFlowers.js`、`coverPlates.js` | 首帧用同一组矢量花图从两侧开放，湿边与涟漪准备好后接手。绘图线程超时会切换至本地画布。离开首页释放整屏的色层。 |
-| 全国、城市、地点 | `levels.js`、`atlas.js`、`FlowBasemap.js` | 路由确定目标，镜头只负责呈现。清晰图幅绘制期间用已配准的地图铺满视口。地面花丛、涟漪按需分配画布；进入花园时释放图幅、缓存与绘图线程。 |
-| 花园题页与入园 | `main.js`、`flowerForms.js`、`standingGarden.js` | 题页等用户继续。选中城市的正侧面花图就绪后，花茎从屏幕底部生长。重复花冠共用预印的透明 WebP；加载失败会读取对应的原始 SVG。 |
-| 初访、阅读与留言 | `flowerInvitation.js`、`garden.js`、`gardenSelection.js` | 全国邀请等城市花全部落定，花园邀请等枝叶和花朵长成。两处各自记录是否已显示。留言和附件按地点存入 IndexedDB，草稿和换批进度保留在本次访问。 |
+| 首页 | `cover/landing.js`、`cover/coverFlowers.js`、`cover/coverPlates.js` | 首帧用同一组矢量花图从两侧开放，湿边与涟漪准备好后接手。绘图线程超时会切换至本地画布。离开首页释放整屏的色层。 |
+| 全国、城市、地点 | `atlas/levels.js`、`atlas/atlas.js`、`atlas/FlowBasemap.js` | 路由确定目标，镜头只负责呈现。清晰图幅绘制期间用已配准的地图铺满视口。地面花丛、涟漪按需分配画布；进入花园时释放图幅、缓存与绘图线程。 |
+| 花园题页与入园 | `main.js`、`flowers/flowerForms.js`、`garden/standingGarden.js` | 题页等用户继续。选中城市的正侧面花图就绪后，花茎从屏幕底部生长。重复花冠共用预印的透明 WebP；加载失败会读取对应的原始 SVG。 |
+| 初访、阅读与留言 | `shared/flowerInvitation.js`、`garden/garden.js`、`garden/gardenSelection.js` | 全国邀请等城市花全部落定，花园邀请等枝叶和花朵长成。两处各自记录是否已显示。留言和附件按地点存入 IndexedDB，草稿和换批进度保留在本次访问。 |
 
 上述场景模块位于 `src/flow/`。加入地点时，在 `places.js` 对应的目录中登记坐标、名称和城市，在 `gardenEvents.js` 与 `writingPrompts.js` 对接事件和双语提示。新增层级动作从 `levels.js` 进入，由 `main.js` 统一处理滚轮、触摸、按钮和浏览器历史。重绘时沿用布局的 CSS 坐标，位图的像素预算由 `renderBudget.js` 限制。
 
@@ -115,7 +115,7 @@ pnpm run dev
 
 城市和地图路由在 `src/atlas/places.js`。桌面、触屏和悬停放大镜共用 Web Mercator 投影与 Canvas 矢量绘制。全国图的地形刻线、海岸、省界与河流取自 Natural Earth。五城街区沿用 2026-11-15 的 OpenFreeMap 数据，覆盖第 6 至 14 级。拉近每个地点时，道路、建筑和水岸都会按当前比例和屏幕像素密度重新绘制。江东门标记取纪念馆代表点 32.03759°N、118.73659°E。[Natural Earth](https://www.naturalearthdata.com/) · [OpenFreeMap](https://openfreemap.org/) · [OpenMapTiles](https://openmaptiles.org/) · [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Wikidata Q32391](https://www.wikidata.org/wiki/Q32391)
 
-`scripts/build-atlas-vectors.py` 从原始地理数据生成 `src/atlas/maps/vector-index.json` 与 `public/assets/atlas-vectors/` 下带内容摘要的压缩路径。流动地图另用 `scripts/build-flow-vectors.py --fetch` 生成新增十三城的矢量图包，地点坐标与双语札记在 `src/flow/extraPlaces.json`。页面按当前视野向本站请求数据，细节加载期间沿用相同坐标的上一级图幅。
+`scripts/build-atlas-vectors.py` 从原始地理数据生成 `src/atlas/maps/vector-index.json` 与 `public/assets/atlas-vectors/` 下带内容摘要的压缩路径。流动地图另用 `scripts/build-flow-vectors.py --fetch` 生成新增十三城的矢量图包，地点坐标与双语札记在 `src/flow/atlas/extraPlaces.json`。页面按当前视野向本站请求数据，细节加载期间沿用相同坐标的上一级图幅。
 
 江东门的两条编辑摘要及各自的出处在 `src/data/jiangdongmen.js`，分别对应纪念馆开放和南京大屠杀档案。对应花簇的单株尺寸暂定为普通花簇的 1.16 倍。四条原型文字显示为「示例留言」，访客原文保留换行与首尾空格。图片和声音继续使用独立记录。[纪念馆开放资料](https://visitnanjing.net/venues-detail/6) · [UNESCO 南京大屠杀档案](https://www.unesco.org/en/memory-world/documents-nanjing-massacre)
 

@@ -1,8 +1,8 @@
 // Front and side elevations. Each drawing meets its stem at (80, 126) in the plate.
 import {mkdir, writeFile} from "node:fs/promises";
-import {svgPaperFilter} from "../src/flow/petalPaper.js";
-import {forms} from "../src/flow/flowerForms.js";
-import {cityFlowers} from "../src/flow/cityFlowers.js";
+import {svgPaperFilter} from "../src/flow/flowers/petalPaper.js";
+import {forms} from "../src/flow/flowers/flowerForms.js";
+import {cityFlowers} from "../src/flow/flowers/cityFlowers.js";
 
 const out = new URL("../public/assets/flow-flowers/upright/", import.meta.url);
 await mkdir(out,{recursive:true});

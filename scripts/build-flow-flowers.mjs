@@ -1,9 +1,9 @@
 // Rebuild the finished transparent plates from the same whorls as the interactive studies.
 import {mkdir, writeFile} from "node:fs/promises";
-import {allForms} from "../src/flow/flowerForms.js";
-import {svgPaperFilter} from "../src/flow/petalPaper.js";
-import {blades} from "../src/flow/drawCorolla.js";
-import {cityFlowers} from "../src/flow/cityFlowers.js";
+import {allForms} from "../src/flow/flowers/flowerForms.js";
+import {svgPaperFilter} from "../src/flow/flowers/petalPaper.js";
+import {blades} from "../src/flow/flowers/drawCorolla.js";
+import {cityFlowers} from "../src/flow/flowers/cityFlowers.js";
 import {flowerNames} from "../src/data/placeFlowers.js";
 
 const out = new URL("../public/assets/flow-flowers/", import.meta.url);

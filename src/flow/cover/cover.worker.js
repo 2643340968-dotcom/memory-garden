@@ -1,4 +1,4 @@
-import {allForms} from "./flowerForms.js";
+import {allForms} from "../flowers/flowerForms.js";
 import {makePlates} from "./coverPigments.js";
 
 self.onmessage = ({data: keys}) => {

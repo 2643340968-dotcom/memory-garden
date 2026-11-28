@@ -1,5 +1,5 @@
-import {PLACES} from "./places.js";
-import {createMemoryItem} from "../data/memoryPool.js";
+import {PLACES} from "../atlas/places.js";
+import {createMemoryItem} from "../../data/memoryPool.js";
 
 export function gardenFor(id) {
   const site = PLACES[id];

@@ -1,4 +1,4 @@
-import {hash, TAU} from "./geometry.js";
+import {hash, TAU} from "../shared/geometry.js";
 
 export function rhythmFor(key, featured = false) {
   let seed = 7;

@@ -1,17 +1,17 @@
-import {retainFlowerPlate} from "./coverPlates.js";
-import {pixelRatio, releaseCanvas} from "./renderBudget.js";
-import {AtlasCharts} from "../atlas/AtlasCharts.js";
+import {retainFlowerPlate} from "../cover/coverPlates.js";
+import {pixelRatio, releaseCanvas} from "../shared/renderBudget.js";
+import {AtlasCharts} from "../../atlas/AtlasCharts.js";
 import {CHINA, CITIES, PLACES} from "./places.js";
-import {groupMarkers, overlaps} from "../atlas/markerLayout.js";
-import {getLanguage, placeText} from "../i18n/LanguageController.js";
-import {blend, cameraProgress, clamp, mercator, project} from "./geometry.js";
+import {groupMarkers, overlaps} from "../../atlas/markerLayout.js";
+import {getLanguage, placeText} from "../../i18n/LanguageController.js";
+import {blend, cameraProgress, clamp, mercator, project} from "../shared/geometry.js";
 import {chartLabelInLanguage, WheelGesture} from "./levels.js";
-import {restFlower, RippleField} from "./ripples.js";
+import {restFlower, RippleField} from "../flowers/ripples.js";
 import {FlowBasemap, NavigationChart, paintChart} from "./FlowBasemap.js";
 import {nationalMarks, OverviewReveal} from "./overview.js";
-import {cityFlowers} from "./cityFlowers.js";
-import {forms, plateURL} from "./flowerForms.js";
-import {MapGlints, setPetalRhythm} from "./petalLight.js";
+import {cityFlowers} from "../flowers/cityFlowers.js";
+import {forms, plateURL} from "../flowers/flowerForms.js";
+import {MapGlints, setPetalRhythm} from "../flowers/petalLight.js";
 import {MemoryBeds} from "./memoryBeds.js";
 
 export function markFlower(g) {
