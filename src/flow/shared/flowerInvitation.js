@@ -1,25 +1,34 @@
-// A storage key remembers the invitation across visits. An unkeyed invitation belongs to this visit.
 const growthNames = new Set(["stand-rise", "draw-stem", "unroll-leaf", "open-calyx"]);
 
 export class FlowerInvitation {
-  constructor(dialog, storageKey, available, onChange) {
+  constructor(dialog, available, onChange) {
     this.dialog = dialog;
-    this.storageKey = storageKey;
+    this.storageKey = null;
+    this.shownKeys = new Set();
     this.available = available;
     this.onChange = onChange;
     this.generation = 0;
     this.seen = false;
     dialog.addEventListener("close", onChange);
     document.addEventListener("visibilitychange", onChange);
-    if (!storageKey) return;
-    try { this.seen = localStorage.getItem(storageKey) === "shown"; } catch { /* Use this visit. */ }
     window.addEventListener("storage", event => {
-      if (event.key === storageKey && event.newValue === "shown") {
+      if (this.storageKey && event.key === this.storageKey && event.newValue === "shown" && !this.seen) {
+        this.shownKeys.add(event.key);
         this.seen = true;
-        this.dismiss();
         onChange();
       }
     });
+  }
+  enterPlace(placeId) {
+    this.leave();
+    this.storageKey = "memory-flow-garden-invitation-v2:" + placeId;
+    this.seen = this.wasShownHere();
+  }
+  wasShownHere() {
+    if (!this.storageKey) return false;
+    if (this.shownKeys.has(this.storageKey)) return true;
+    try { return localStorage.getItem(this.storageKey) === "shown"; }
+    catch { return false; }
   }
   dismiss() {
     if (this.dialog.open) this.dialog.close();
@@ -27,7 +36,8 @@ export class FlowerInvitation {
   leave({restartVisit = false} = {}) {
     this.generation++;
     this.pending = false;
-    if (restartVisit && !this.storageKey) this.seen = false;
+    if (this.storageKey || restartVisit) this.seen = false;
+    this.storageKey = null;
     this.dismiss();
   }
   consider(field) {
@@ -48,16 +58,15 @@ export class FlowerInvitation {
       }
       this.pending = false;
       if (this.seen) return;
-      try {
-        if (this.storageKey && localStorage.getItem(this.storageKey) === "shown") {
-          this.seen = true;
-          this.onChange();
-          return;
-        }
-      } catch { /* Storage can be unavailable in a private session. */ }
+      if (this.wasShownHere()) {
+        this.seen = true;
+        this.onChange();
+        return;
+      }
       this.dialog.showModal();
       this.seen = true;
       if (this.storageKey) {
+        this.shownKeys.add(this.storageKey);
         try { localStorage.setItem(this.storageKey, "shown"); } catch { /* Remember in this tab. */ }
       }
       this.onChange();

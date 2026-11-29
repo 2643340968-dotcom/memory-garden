@@ -694,11 +694,15 @@ test("raster budgets cap area and the longest edge and allow backing stores to b
   assert.deepEqual(canvas,{width:1,height:1});
 });
 
-test("the garden waits for real growth and remembers a displayed invitation across places and reloads", async t => {
-  const frames = [], preferences = new Map();
+test("each garden offers its own invitation after growth, including on browsers with the old global flag", async t => {
+  const frames = [], preferences = new Map([["memory-flow-garden-invitation-v1","shown"]]);
+  let storageAvailable = true;
   for (const [key,value] of Object.entries({
     window:new EventTarget(), document:new EventTarget(),
-    localStorage:{getItem:k=>preferences.get(k),setItem:(k,v)=>preferences.set(k,v)},
+    localStorage:{
+      getItem(key) { if (!storageAvailable) throw new Error("Storage unavailable"); return preferences.get(key); },
+      setItem(key,value) { if (!storageAvailable) throw new Error("Storage unavailable"); preferences.set(key,value); }
+    },
     requestAnimationFrame:fn=>frames.push(fn)
   })) {
     const old = Object.getOwnPropertyDescriptor(globalThis,key);
@@ -709,19 +713,21 @@ test("the garden waits for real growth and remembers a displayed invitation acro
   const dialog = Object.assign(new EventTarget(),{
     open:false, showModal(){ this.open=true; shown++; }, close(){ this.open=false; }
   });
-  const visit = new FlowerInvitation(dialog,"garden",()=>available,()=>{});
+  const visit = new FlowerInvitation(dialog,()=>available,()=>{});
+  visit.enterPlace("jiangdongmen");
   let finishGrowth;
   const finished = new Promise(resolve => { finishGrowth = resolve; });
   const animation = {animationName:"open-calyx",playState:"running",finished};
   const field = {getAnimations:()=>[animation,{animationName:"petal-breath",playState:"running"}]};
   visit.consider(field);
   const interrupted = frames.shift()();
-  visit.leave();
+  visit.enterPlace("zhanqiao");
   finishGrowth();
   await interrupted;
   assert.equal(shown,0);
-  assert.equal(preferences.size,0);
+  assert.equal(preferences.size,1);
   animation.playState = "finished";
+  visit.enterPlace("jiangdongmen");
   visit.consider(field);
   available=false;
   await frames.shift()();
@@ -730,31 +736,62 @@ test("the garden waits for real growth and remembers a displayed invitation acro
   visit.consider(field);
   await frames.shift()();
   assert.equal(shown,1);
+  visit.enterPlace("p205048");
+  window.dispatchEvent(Object.assign(new Event("storage"), {
+    key:"memory-flow-garden-invitation-v2:jiangdongmen", newValue:"shown"
+  }));
+  assert.equal(visit.seen,false,"Viewing another place in a second tab must not skip this invitation");
+  for (const site of Object.keys(PLACES).filter(id => id !== "jiangdongmen")) {
+    visit.enterPlace(site);
+    assert.equal(visit.seen,false,site);
+    visit.consider(field);
+    await frames.shift()();
+    assert.equal(dialog.open,true,site);
+  }
+  const gardenCount = Object.keys(PLACES).length;
+  assert.equal(shown,gardenCount);
+  const reload = new FlowerInvitation(dialog,()=>available,()=>{});
   visit.leave();
-  visit.consider(field);
-  new FlowerInvitation(dialog,"garden",()=>true,()=>{}).consider(field);
-  assert.equal(frames.length,0);
+  for (const site of Object.keys(PLACES)) {
+    reload.enterPlace(site);
+    reload.consider(field);
+    assert.equal(reload.seen,true,site);
+    assert.equal(frames.length,0);
+  }
+  // A blocked storage backend still remembers each displayed card for this tab.
+  storageAvailable = false;
+  const withoutStorage = new FlowerInvitation(dialog,()=>available,()=>{});
+  for (const site of ["jiangdongmen","p205048","jiangdongmen"]) {
+    withoutStorage.enterPlace(site);
+    withoutStorage.consider(field);
+    if (frames.length) await frames.shift()();
+  }
+  assert.equal(shown,gardenCount+2);
+  withoutStorage.leave();
+  shown = 0;
+  storageAvailable = true;
+  const storedGardenKeys = [...preferences.keys()];
   preferences.set("memory-flow-country-invitation-v1","shown");
-  const country = new FlowerInvitation(dialog,null,()=>available,()=>{});
+  const country = new FlowerInvitation(dialog,()=>available,()=>{});
   country.consider();
   country.leave();
   await frames.shift()();
-  assert.equal(shown,1);
+  assert.equal(shown,0);
   country.consider();
   await frames.shift()();
-  assert.equal(shown,2);
+  assert.equal(shown,1);
   country.leave();
   country.consider();
   assert.equal(frames.length,0);
   country.leave({restartVisit:true});
   country.consider();
   await frames.shift()();
-  assert.equal(shown,3);
+  assert.equal(shown,2);
   country.leave();
-  new FlowerInvitation(dialog,null,()=>available,()=>{}).consider();
+  new FlowerInvitation(dialog,()=>available,()=>{}).consider();
   await frames.shift()();
-  assert.equal(shown,4);
-  assert.deepEqual([...preferences.keys()],["garden","memory-flow-country-invitation-v1"]);
+  assert.equal(shown,3);
+  assert.deepEqual([...preferences.keys()],[...storedGardenKeys,"memory-flow-country-invitation-v1"]);
 });
 
 test("both upright prints for each city have transparency and share the 160 by 144 stem registration", () => {

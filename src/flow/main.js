@@ -155,7 +155,7 @@ const exchange = new ExchangePanel(el("exchange-panel"),store,{
     else navigate({level:"garden",city:PLACES[site].city,place:site});
   }
 });
-const countryInvitation = new FlowerInvitation(el("exchange-invitation"),null,
+const countryInvitation = new FlowerInvitation(el("exchange-invitation"),
   () => countryReady && route?.level === "country" && !landing.active && !document.hidden &&
     atlas.root.dataset.overview === "marks" &&
     !atlas.pointers.size && !el("guide").open && !document.querySelector("dialog[open]"),
@@ -181,7 +181,6 @@ function openRequestedFlower() {
   const {record} = requestedFlower;
   requestedFlower = null;
   if (record) {
-    garden.directEntry = true;
     garden.invitation.dismiss();
     garden.openRecord(garden.recordById(record));
   }
@@ -530,8 +529,7 @@ async function show(next, {chapter = true, restore = false, focus = true, openin
     clearTimeout(loadingTitle);
     const titleVisible = !el("arrival").hidden;
     atlas.root.hidden = true;
-    const directEntry = Boolean(requestedFlower?.record);
-    garden.enter(next.place, collection, eventsForPlace(next.place), prints, titleVisible && !quiet.matches ? 240 : 0,directEntry);
+    garden.enter(next.place, collection, eventsForPlace(next.place), prints, titleVisible && !quiet.matches ? 240 : 0);
     chrome();
     if (titleVisible) await finishTitle(turn);
     if (turn !== version) return;

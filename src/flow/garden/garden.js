@@ -47,8 +47,8 @@ export class FlowGarden {
     this.visits = new Map();
     this.refreshButton = el("refresh-memories");
     this.refreshButton.onclick = () => this.refresh();
-    this.invitation = new FlowerInvitation(el("garden-invitation"),"memory-flow-garden-invitation-v1",
-      () => Boolean(!this.directEntry && this.visit && this.seedLayer.childElementCount && !this.root.closest("[inert]") &&
+    this.invitation = new FlowerInvitation(el("garden-invitation"),
+      () => Boolean(this.visit && this.seedLayer.childElementCount && !this.root.closest("[inert]") &&
         !this.root.hidden && !document.hidden && !this.sheet.open && !el("exchange-panel").open && !el("flower-book").open && !el("guide").open),
       () => this.updateActions());
     el("invitation-write").onclick = () => {
@@ -122,9 +122,9 @@ export class FlowGarden {
     this.resize.observe(el("toolbar-panel").parentElement);
     store.addEventListener("change",() => this.syncJournal());
   }
-  enter(id, collection, events, prints, revealDelay = 0, directEntry = false) {
+  enter(id, collection, events, prints, revealDelay = 0) {
     this.prints = prints;
-    this.directEntry = directEntry;
+    this.invitation.enterPlace(id);
     this.departure?.cancel();
     this.departure = null;
     this.root.inert = false;
@@ -193,7 +193,7 @@ export class FlowGarden {
   }
   updateActions() {
     const present = Boolean(this.visit && !this.root.closest("[inert]") && !this.sheet.open);
-    el("garden-actions").hidden = !present || !(this.invitation.seen || this.directEntry) || this.invitation.dialog.open;
+    el("garden-actions").hidden = !present || !this.invitation.seen || this.invitation.dialog.open;
     if (present) this.invitation.consider(this.root);
     this.refreshButton.hidden = !this.visit?.selection.hasMore;
   }
@@ -265,7 +265,7 @@ export class FlowGarden {
   }
   async refresh() {
     const selection = this.visit?.selection;
-    if (!selection?.hasMore || this.refreshMotion || !(this.invitation.seen || this.directEntry) || this.invitation.dialog.open || this.sheet.open) return;
+    if (!selection?.hasMore || this.refreshMotion || !this.invitation.seen || this.invitation.dialog.open || this.sheet.open) return;
     const motion = this.refreshMotion = [];
     this.refreshButton.setAttribute("aria-disabled", "true");
     const layers = [this.stemLayer, this.seedLayer];
