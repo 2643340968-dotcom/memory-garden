@@ -37,6 +37,27 @@ jobs:
       - name: Build Vite site
         run: npm run build
 
+      - name: Check out the released city exchange edition
+        uses: actions/checkout@v6
+        with:
+          ref: 613629b4ca65ba4d0a7c2944e6c06fbbece290b8
+          path: exchange-source
+          persist-credentials: false
+          sparse-checkout: |
+            public
+            src
+            tests
+
+      - name: Build the city exchange edition at its own public URL
+        working-directory: exchange-source
+        run: |
+          npm ci --include=dev
+          npm test
+          npm run build -- --base=/memory-garden/exchange/
+          mkdir ../dist/exchange
+          cp -R dist/assets dist/flow.html ../dist/exchange/
+          cp dist/flow.html ../dist/exchange/index.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
