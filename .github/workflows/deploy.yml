@@ -40,7 +40,7 @@ jobs:
       - name: Check out the released city exchange edition
         uses: actions/checkout@v6
         with:
-          ref: e583f8b0d9b2ee272c612d8f12ed042d34f5393b
+          ref: adfa8c11c878abc2c405a4acadc69c69384dd5ac
           path: exchange-source
           persist-credentials: false
           sparse-checkout: |
