@@ -80,11 +80,11 @@ export class ExchangePanel {
     this.state = view;
     this.history = [];
     this.message = "";
-    if (!this.dialog.open) {
-      this.toggle(true);
-      this.dialog.showModal();
-    }
-    this.render(true);
+    if (this.dialog.open) { this.render(true); return; }
+    this.toggle(true);
+    this.render();
+    this.dialog.showModal();
+    this.dialog.scrollTop = 0;
   }
   go(view) {
     this.history.push({...this.state});
@@ -147,14 +147,14 @@ export class ExchangePanel {
     } finally { this.busy = false; this.dialog.removeAttribute("aria-busy"); }
   }
   render(focus = false) {
-    if (!this.dialog.open || !this.state) return;
+    if (!this.state) return;
     const v = this.state, who = this.store.actor;
     const app = findApp(this.store.state,v.app,who);
     const title = v.view === "hub" ? say("双城互访计划","City exchange plans") :
       v.view === "publish" ? say("发起互访邀请","Publish an invitation") :
       v.view === "app" && app ? say("互访申请","Exchange application") : say("我的互访","My exchanges");
     const header = this.dialog.querySelector(".ex-heading");
-    const heading = h("h2",{id:"exchange-title",tabindex:"-1"},title);
+    const heading = h("h2",{id:"exchange-title",tabindex:"-1",autofocus:true},title);
     header.replaceChildren(h("div",{class:"ex-heading-copy"},heading));
     this.dialog.querySelector(".ex-close").setAttribute("aria-label",say("关闭","Close"));
     const tools = this.dialog.querySelector(".ex-tools");

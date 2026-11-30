@@ -428,7 +428,6 @@ export class FlowGarden {
       this.focusAfterSheet = seedId ? '#seeds [data-id="'+CSS.escape(seedId)+'"]' :
         "#write";
     }
-    this.breeze.rest();
     this.sheet.setAttribute("aria-labelledby", titleId);
     el("sheet-place").textContent = placeText(this.site.name);
     if (!this.sheet.open)
@@ -505,6 +504,7 @@ export class FlowGarden {
     if (memory.image) {
       const img = new Image();
       img.alt = t("memory.archiveImageAlt");
+      img.decoding = "async";
       img.src = memory.image;
       el("record-media").append(img);
     }
@@ -529,16 +529,15 @@ export class FlowGarden {
       if (this.mediaURL) URL.revokeObjectURL(this.mediaURL);
       const media = document.createElement(memory.media.kind === "image" ? "img" : memory.media.kind);
       this.mediaURL = URL.createObjectURL(blob);
-      media.src = this.mediaURL;
-      if (memory.media.kind === "image") media.alt = memory.media.name;
+      if (memory.media.kind === "image") { media.alt = memory.media.name; media.decoding = "async"; }
       else {media.controls = true; media.preload = "metadata"; media.setAttribute("aria-label",memory.media.name);}
+      media.src = this.mediaURL;
       stage.replaceChildren(media);
     } catch {
       if (this.currentRecord?.id === memory.id) stage.textContent = say("附件暂时无法读取。","Attachment unavailable.");
     }
   }
   updateLanguage() {
-    this.paint();
     if (!this.id)
       return;
     if (this.labelsLanguage !== getLanguage()) {

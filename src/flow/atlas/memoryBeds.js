@@ -167,7 +167,7 @@ export class MemoryBeds {
   }
   place(city, view, moving) {
     if (this.heldFrame || (this.city && this.city !== city)) this.clear();
-    if (!city) return;
+    if (!city || this.paused) return;
     this.city = city; this.view = view; this.moving = moving;
     if (!this.plates) {
       if (this.loadingCity !== city) {
@@ -239,9 +239,15 @@ export class MemoryBeds {
     this.attended = null;
     for (const e of this.visible) e.bed.current.release();
   }
+  setPaused(paused) {
+    this.paused = paused;
+    cancelAnimationFrame(this.frame);
+    this.frame = 0;
+    if (!paused && this.city) this.frame = requestAnimationFrame(time => this.paint(time));
+  }
   paint(now = performance.now()) {
     cancelAnimationFrame(this.frame); this.frame = 0;
-    if (!this.city || document.hidden) return;
+    if (!this.city || this.paused || document.hidden) return;
     this.heldFrame = false;
     if (!this.visible.length) {
       releaseCanvas(this.canvas);

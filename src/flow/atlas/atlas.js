@@ -212,8 +212,18 @@ export class FlowAtlas {
   snapshot() {
     return {...(this.flight?.to ?? this.view)};
   }
+  setObscured(open) {
+    this.obscured = open;
+    this.beds.setPaused(open);
+    this.ripples.setPaused(open);
+    if (open) {
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+      this.glints.show(null);
+    } else this.invalidate();
+  }
   invalidate() {
-    if (!this.active || !this.w || this.frame || document.hidden)
+    if (!this.active || !this.w || this.frame || this.obscured || document.hidden)
       return;
     this.frame = requestAnimationFrame(t => {
       this.frame = 0;

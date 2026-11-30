@@ -13,6 +13,20 @@ export class FlowerBook {
       if (view) { this.view = view; this.updateLanguage(this.zh); }
     };
     this.grid = dialog.querySelector(".book-grid");
+    this.previews = new IntersectionObserver(entries => {
+      for (const {target:art, isIntersecting} of entries) {
+        if (!isIntersecting || !dialog.open) continue;
+        const vector = art.parentElement.getAttribute("href");
+        const preview = this.view === "overhead" ? vector : vector.replace(/\.svg$/, ".webp");
+        // Full-size vectors stay available on the link and as a fallback for the print.
+        art.onerror = preview === vector ? null : () => {
+          art.onerror = null;
+          if (art.parentElement.getAttribute("href") === vector) art.src = vector;
+        };
+        if (art.getAttribute("src") !== preview) art.src = preview;
+        this.previews.unobserve(art);
+      }
+    }, {root:dialog, rootMargin:"120px 0px"});
     this.openControl = document.getElementById("open-flower-book");
     this.closeControl = dialog.querySelector("#close-book");
     this.onVisibility = onVisibility;
@@ -86,8 +100,8 @@ export class FlowerBook {
     if (this.pendingCity) { this.pendingCity = null; this.leafSeen = true; }
     this.leaf.hidden = true;
     this.onVisibility(true);
-    this.dialog.showModal();
     if (!this.entries) this.build();
+    this.dialog.showModal();
     const entry = this.entries.find(e=>e.mark.id === this.city);
     if (entry) entry.item.scrollIntoView({block:"start"});
     else this.dialog.scrollTop = 0;
@@ -98,12 +112,11 @@ export class FlowerBook {
       const item = document.createElement("article"), art = new Image();
       const plate = document.createElement("a");
       plate.className = "book-plate";
-      plate.href = plateURL(mark.id);
       plate.target = "_blank";
       plate.rel = "noopener";
       art.width = art.height = 256;
       art.alt = "";
-      art.src = plate.href;
+      art.decoding = "async";
       plate.append(art);
       const caption = document.createElement("div"), city = document.createElement("p");
       const name = document.createElement("h3"), reason = document.createElement("p"),
@@ -116,9 +129,9 @@ export class FlowerBook {
       source.rel = "noreferrer";
       caption.append(city, name, reason, source);
       item.append(plate, caption);
-      this.grid.append(item);
       return {mark, item, art, plate, city, name, reason, source};
     });
+    this.grid.replaceChildren(...this.entries.map(entry => entry.item));
     this.updateLanguage(this.zh);
   }
   updateLanguage(zh) {
@@ -140,11 +153,14 @@ export class FlowerBook {
       b.textContent = views[b.dataset.view][i];
       b.setAttribute("aria-pressed", String(this.view === b.dataset.view));
     }
-    for (const {mark, art, plate, city, name, reason, source} of this.entries ?? []) {
+    if (!this.entries || (this.renderedView === this.view && this.renderedLanguage === zh)) return;
+    for (const {mark, art, plate, city, name, reason, source} of this.entries) {
       const flower = cityFlowers[mark.id];
       const url = this.view === "overhead" ? plateURL(mark.id) : profileURL(mark.id, this.view);
-      plate.href = url;
-      art.src = url;
+      if (plate.getAttribute("href") !== url) {
+        plate.href = url;
+        this.previews.observe(art);
+      }
       city.textContent = placeText(mark.name);
       name.textContent = flower.name[i];
       plate.setAttribute("aria-label", (zh ? "打开正式花图 · " : "Open flower plate · ") + flower.name[i]);
@@ -153,5 +169,7 @@ export class FlowerBook {
       source.textContent = flower.source[i] + " ↗";
       source.setAttribute("aria-label", (zh ? "选花依据，" : "Selection source, ") + flower.source[i]);
     }
+    this.renderedLanguage = zh;
+    this.renderedView = this.view;
   }
 }

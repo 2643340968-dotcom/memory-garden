@@ -50,7 +50,7 @@ function setMode(mode) {
   countryReady = false;
   countryInvitation.leave({restartVisit:mode === "cover"});
   el("edition").dataset.tools = mode;
-  el("exchange-map-actions").hidden = true;
+  el("exchange-map-actions").hidden = mode === "cover" || route.level === "garden";
   el("exchange-my").hidden = mode === "cover" || route?.level === "country";
   el("exchange-guide").hidden = mode === "cover" || (route?.level === "country" && !countryInvitation.seen);
 }
@@ -99,8 +99,6 @@ const landing = new AtlasLanding(el("landing"), atlas, () => {
     history.pushState({flowFrom : "opening"}, "", "#atlas");
 });
 const flowerBook = new FlowerBook(el("flower-book"), open => {
-  landing.flowers.obscured = open;
-  landing.flowers.wake();
   if (!open) { garden.updateActions(); updateCountryInvitation(); }
 });
 
@@ -133,12 +131,7 @@ let requestedFlower = null;
 const exchange = new ExchangePanel(el("exchange-panel"),store,{
   toggle(open) {
     el("guide").open = false;
-    if (open) {
-      closeChapter();
-      el("exchange-map-actions").hidden = true;
-    }
-    landing.flowers.obscured = open;
-    landing.flowers.wake();
+    if (open) closeChapter();
     if (!open) { garden.updateActions(); updateCountryInvitation(); }
   },
   language:() => changeLanguage(),
@@ -155,6 +148,19 @@ const exchange = new ExchangePanel(el("exchange-panel"),store,{
     else navigate({level:"garden",city:PLACES[site].city,place:site});
   }
 });
+// Native dialogs can replace one another in the same click. Check the final
+// open set once, so a handoff never restarts the background for a single frame.
+const cards = Array.from(document.querySelectorAll("dialog"));
+const cardVisibility = new MutationObserver(() => {
+  const open = cards.some(card => card.open);
+  if (open === Boolean(atlas.obscured)) return;
+  el("edition").classList.toggle("card-open", open);
+  atlas.setObscured(open);
+  landing.flowers.obscured = open;
+  landing.flowers.wake();
+  if (open) garden.breeze.rest();
+});
+for (const card of cards) cardVisibility.observe(card, {attributes:true, attributeFilter:["open"]});
 const countryInvitation = new FlowerInvitation(el("exchange-invitation"),
   () => countryReady && route?.level === "country" && !landing.active && !document.hidden &&
     atlas.root.dataset.overview === "marks" &&
@@ -162,7 +168,6 @@ const countryInvitation = new FlowerInvitation(el("exchange-invitation"),
   updateCountryInvitation);
 function updateCountryInvitation() {
   if (!countryReady || route?.level !== "country" || landing.active) return;
-  el("exchange-map-actions").hidden = countryInvitation.dialog.open || exchange.dialog.open;
   el("exchange-guide").hidden = false;
   countryInvitation.consider();
 }
@@ -172,10 +177,13 @@ function browseGardens() {
 }
 countryInvitation.dialog.addEventListener("cancel", e => { e.preventDefault(); browseGardens(); });
 el("exchange-browse").onclick = browseGardens;
-el("exchange-join").onclick = () => {
+function openCityPlans() {
+  // Choosing the toolbar during the flower landing already answers this visit's invitation.
+  countryInvitation.seen = true;
   countryInvitation.dismiss();
   exchange.open({view:"hub"});
-};
+}
+el("exchange-join").onclick = openCityPlans;
 function openRequestedFlower() {
   if (!requestedFlower || requestedFlower.site !== garden.id) return;
   const {record} = requestedFlower;
@@ -186,7 +194,7 @@ function openRequestedFlower() {
   }
 }
 for (const id of ["exchange-my","exchange-guide"]) el(id).onclick = () => exchange.open({view:"mine"});
-el("exchange-national").onclick = () => exchange.open({view:"hub"});
+el("exchange-national").onclick = openCityPlans;
 
 function advance(inward, mark) {
   if (countryInvitation.dialog.open) return;

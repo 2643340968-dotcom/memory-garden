@@ -114,15 +114,22 @@ export class RippleField {
     if (!holdLastFrame) releaseCanvas(this.canvas);
     this.canvas.dataset.waves = "0";
   }
+  setPaused(paused) {
+    this.paused = paused;
+    if (paused) {
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+    } else this.schedule();
+  }
   schedule() {
-    if (this.frame || !this.width || document.hidden || !this.waves.length) return;
+    if (this.frame || !this.width || this.paused || document.hidden || !this.waves.length) return;
     this.frame = requestAnimationFrame(now => {
       this.frame = 0;
       this.draw(now);
     });
   }
   present(now, cameraMoving) {
-    if (!this.waves.length) return;
+    if (this.paused || !this.waves.length) return;
     cancelAnimationFrame(this.frame);
     this.frame = 0;
     this.draw(now, cameraMoving);

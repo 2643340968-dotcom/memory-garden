@@ -384,10 +384,10 @@ a {
   color:#5e7062;
   background:none; border:0; border-radius:8px; pointer-events:auto; cursor:pointer;
 }
-.landing-cue svg {overflow:visible; animation:petal-descent 3.2s ease-in-out infinite;}
+.landing-cue svg {animation:scroll-arrow 3.2s ease-in-out infinite;}
 .landing-cue:is(:hover,:focus-visible) {color:#334b3b; background:#dde6d74d;}
-.landing-cue path {stroke-linejoin:round;stroke-linecap:round;stroke-width:1.35;}
-@keyframes petal-descent {
+.landing-cue path {stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6;}
+@keyframes scroll-arrow {
   0%,100% {transform:translateY(-1px);}
   50% {transform:translateY(3px);}
 }
@@ -1138,8 +1138,12 @@ dialog {
 
 dialog::backdrop {
   background: #514e713b;
-  backdrop-filter: blur(4px);
 }
+
+.card-open .stamp canvas,
+.card-open .petal-body,
+.card-open .petal-body::before,
+.card-open .petal-body::after {animation-play-state:paused;}
 
 #cover-book,#open-flower-book {
   padding:5px 2px; border:0; background:none; color:var(--dim);
@@ -1615,7 +1619,7 @@ figcaption button,#memory-reader-back {
 }
 
 /* The navigation and the garden's own actions have independent room to reflow. */
-#edition[data-tools="garden"] .toolbar-shell {padding-bottom:48px;}
+#edition[data-tools="garden"] .toolbar-shell:has(#exchange-map-actions[hidden]) {padding-bottom:48px;}
 #garden-actions {
   position:absolute; bottom:0; left:50%; transform:translateX(-50%);
   width:max-content; max-width:calc(100% - 16px); min-height:40px;

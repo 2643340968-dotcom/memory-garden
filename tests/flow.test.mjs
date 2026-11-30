@@ -14,7 +14,7 @@ import {PetalCurrent} from "../src/flow/flowers/petalCurrent.js";
 import {arrivalScore, nationalMarks, OverviewReveal} from "../src/flow/atlas/overview.js";
 import {cityFlowers} from "../src/flow/flowers/cityFlowers.js";
 import {allForms, forms, plateURL, profileURL} from "../src/flow/flowers/flowerForms.js";
-import {meadowFlowers} from "../src/flow/atlas/memoryBeds.js";
+import {meadowFlowers, MemoryBeds} from "../src/flow/atlas/memoryBeds.js";
 import {GardenSelection} from "../src/flow/garden/gardenSelection.js";
 import {gardenPositions, gardenStands} from "../src/flow/garden/standingGarden.js";
 import {eventsForPlace} from "../src/flow/garden/gardenEvents.js";
@@ -457,6 +457,36 @@ test("city maps and interrupted zooms keep neighbourhood beds closed until a pla
   assert.equal(atlas.beds.city, place.city);
   atlas.show({level:"country"});
   assert.equal(atlas.beds.city, null);
+});
+
+test("opening a card holds the atlas, flower beds and ripples until the same place is visible again", t => {
+  const queued = new Set([1,2,3]);
+  let next = 3;
+  const globals = {
+    document:{hidden:false},
+    requestAnimationFrame() { queued.add(++next); return next; },
+    cancelAnimationFrame(id) { queued.delete(id); }
+  };
+  for (const [key,value] of Object.entries(globals)) {
+    const old = Object.getOwnPropertyDescriptor(globalThis,key);
+    Object.defineProperty(globalThis,key,{value,configurable:true});
+    t.after(() => old ? Object.defineProperty(globalThis,key,old) : delete globalThis[key]);
+  }
+  const beds = Object.assign(Object.create(MemoryBeds.prototype), {city:"qingdao",frame:1});
+  const ripples = Object.assign(Object.create(RippleField.prototype), {width:600,waves:[{}],frame:2});
+  const atlas = Object.assign(Object.create(FlowAtlas.prototype), {
+    w:600,active:true,frame:3,glints:{show(level){assert.equal(level,null);}},beds,ripples
+  });
+  atlas.setObscured(true);
+  atlas.invalidate();
+  beds.paint();
+  ripples.present(100);
+  ripples.schedule();
+  assert.equal(queued.size,0);
+  atlas.setObscured(false);
+  assert.equal(beds.city,"qingdao");
+  assert.equal(ripples.waves.length,1);
+  assert.deepEqual(queued,new Set([beds.frame,ripples.frame,atlas.frame]));
 });
 
 test("each place has a stable, layered bed of overlapping flowers in its city's ink", () => {

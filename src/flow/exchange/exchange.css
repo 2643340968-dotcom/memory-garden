@@ -28,7 +28,7 @@
   background:#fbfaf5; border:1px solid #b7c4ae; border-radius:21px; overflow:auto;
   color:#2d4139; box-shadow:0 24px 90px #20392b33; overscroll-behavior:contain;
 }
-#exchange-panel::backdrop {background:#253c352e; backdrop-filter:blur(3px);}
+#exchange-panel::backdrop {background:#253c352e;}
 .ex-head {position:relative; padding:clamp(21px,4vw,34px) clamp(20px,5vw,38px) 12px;}
 .ex-heading {display:flex; align-items:center; gap:16px; justify-content:space-between; padding-right:23px;}
 .ex-heading-copy {min-width:0;}
